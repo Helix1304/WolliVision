@@ -1,0 +1,220 @@
+MEGA PROMPT für Replit AI Agent: 1:1 Klon von wolli.ai
+
+ZIEL: Erstelle einen pixelgenauen, funktional simulierten 1:1 Klon der KI-Marketingplattform wolli.ai. Das Projekt muss sowohl die öffentliche Marketing-Landingpage als auch die geschützte interne App-Oberfläche (Dashboard) exakt nachbilden. Jedes Detail in Design, Layout und simulierter Funktionalität muss auf das Tausendstel genau mit dem Original übereinstimmen.
+
+
+
+
+1. TECHNISCHE SPEZIFIKATIONEN
+
+Der Code muss auf einem modernen, komponentenbasierten Stack aufgebaut sein, um die Skalierbarkeit und Modularität des Originals zu simulieren.
+
+•
+Frontend Framework: Next.js (für Routing und Performance) oder React (mit React Router).
+
+•
+Styling: Tailwind CSS (für Utility-First-Styling und pixelgenaue Nachbildung der Komponenten).
+
+•
+Backend-Simulation: Ein einfacher Node.js (Express) oder Python (Flask/FastAPI) Server, der die Login-Logik und die API-Endpunkte für die KI-Tools simuliert.
+
+•
+Datenhaltung: Eine einfache JSON-Datei oder eine SQLite-Datenbank zur Persistierung von simulierten Benutzerdaten (username, email, password_hash) und simulierten KI-Ergebnissen.
+
+2. DESIGN- UND STILVORGABEN (OPTIK)
+
+Die Einhaltung der folgenden Design-Parameter ist obligatorisch für einen 1:1 Klon.
+
+2.1 Farbpalette (Exakte Hex-Codes)
+
+Element
+Zweck
+Hex-Code (Exakt)
+Primary Accent Color
+Haupt-CTA-Hintergrund, Primär-Button
+#000033 (Dunkelblau/Schwarz)
+Secondary Accent Color
+App-Buttons, Interaktive Elemente
+#00CC99 (Helles Türkis/Grün)
+Hero Background
+Hintergrund Landingpage Hero-Sektion
+#E0FFE0 (Sehr helles Mintgrün)
+Quick-Start Background
+Hintergrund Quick-Start Hero-Sektion
+#E6E0FF (Sehr helles Lavendel)
+Primary Text Color
+Überschriften, Haupttext
+#000000 (Schwarz)
+Secondary Text Color
+Fließtext, Beschriftungen
+#333333 (Dunkelgrau)
+
+
+2.2 Typografie und Schriftarten
+
+Verwende eine moderne, serifenlose Schriftart, die 'Inter' oder 'Montserrat' (von Google Fonts) sehr nahe kommt, um die Lesbarkeit und den modernen Look zu gewährleisten.
+
+•
+Schriftfamilie: font-sans (mit Fallback auf eine moderne Sans-Serif-Schrift).
+
+•
+H1 (Hauptüberschrift): text-5xl bis text-6xl, font-extrabold (800).
+
+•
+Hero-Text: text-xl bis text-2xl, font-normal (400).
+
+•
+Navigation & Buttons: text-base, font-medium (500).
+
+2.3 Komponenten-Styling
+
+•
+Header: Feste Position (fixed oder sticky), weißer Hintergrund. Logo links. Navigation rechts.
+
+•
+"Login" Button: Weiße Hintergrund, schwarzer Text (#000033 Rand).
+
+•
+"jetzt bestellen" Button: Hintergrund: #000033, Weißer Text.
+
+
+
+•
+Formulare (Login/Register): Zentriertes, klares Formular-Design.
+
+•
+Input-Felder: Bei Fokus muss ein farbiger Rand erscheinen, um die Interaktion zu simulieren (z.B. Gelb/Orange für E-Mail, Violett für Passwort).
+
+
+
+
+
+
+3. STRUKTUR UND ROUTING
+
+Die Anwendung muss die folgenden Routen exakt nachbilden und das Routing korrekt implementieren.
+
+Route
+Beschreibung
+Erforderliche Komponenten
+/
+Landingpage
+Hero-Sektion, Feature-Liste (mit Icons), Agentur-Fokus-Sektion, Footer.
+/login
+Login-Seite
+Zentriertes Login-Formular, Link zu /register.
+/register
+Registrierungs-Seite
+Zentriertes Registrierungs-Formular (Benutzername, E-Mail, Passwort, AGB-Checkbox), Link zu /login.
+/app/dashboard
+Geschütztes Dashboard
+Haupt-App-Ansicht (nur nach simuliertem Login zugänglich).
+/quick-start
+Quick-Start Guide
+Layout mit violettem Hero-Hintergrund, Auflistung der Hauptfunktionen als Links/Kacheln.
+
+
+
+
+
+4. SIMULATION DER INTERNEN APP-UI (DAS HERZSTÜCK)
+
+Das Dashboard (/app/dashboard) muss die Komplexität und das Design einer professionellen KI-Plattform simulieren.
+
+4.1 Dashboard-Layout (3-Spalten-Struktur)
+
+Implementiere ein flexibles 3-Spalten-Layout, das sich an die Vorschau anlehnt:
+
+1.
+Sidebar (Links): Schmale, vertikale Navigation mit Icons für Hauptbereiche (z.B. Home, Kampagnen, Tools, Einstellungen, Profil). Hintergrund: Weiß oder sehr helles Grau.
+
+2.
+Tool-Auswahl (Mitte): Der Hauptbereich zur Auswahl der KI-Tools.
+
+•
+Kategorien-Tabs: Oben Tabs für die Gruppierung (z.B. Kampagnen, Performance Advertising, E-Mail, Content, Social Media, Whatsapp).
+
+•
+Tool-Kacheln: Ein Raster von Kacheln (Cards) für jedes KI-Tool (z.B. "Launch-Kampagne - Meta Ads", "Social Media Hero"). Jede Kachel hat ein Icon, einen Titel und eine Kurzbeschreibung.
+
+
+
+3.
+Arbeitsbereich (Rechts): Der Bereich, der sich öffnet, wenn ein Tool ausgewählt wird.
+
+4.2 Simulation der KI-Tools (Platzhalter-Funktionalität)
+
+Implementiere die UI-Komponenten für die folgenden Tools. Die "Generierung" muss nur die UI-Interaktion simulieren und ein statisches oder zufällig generiertes Ergebnis zurückgeben, um die Funktionalität zu demonstrieren.
+
+A. Social Media Hero (Tool-Auswahl öffnet Arbeitsbereich)
+
+•
+Eingabefelder:
+
+•
+Thema/Produktbeschreibung (Textarea).
+
+•
+Zielplattform (Dropdown: Instagram, Facebook, LinkedIn).
+
+•
+Tonfall (Dropdown: Professionell, Locker, Enthusiastisch).
+
+
+
+•
+CTA: Button "Content generieren" (Hintergrund: #00CC99).
+
+•
+Ergebnisbereich: Nach Klick auf den CTA erscheint ein Lade-Spinner für 2 Sekunden, gefolgt von:
+
+•
+Simuliertem Post-Text.
+
+•
+Platzhalter für ein generiertes Bild.
+
+•
+Button "Anpassen" und "Veröffentlichen" (simuliert).
+
+
+
+B. Marken & Produkte anlegen (Konfigurations-Tool)
+
+•
+Formular:
+
+•
+Markenname (Text-Input).
+
+•
+Logo-Upload (Simulierter File-Input).
+
+•
+Primärfarbe der Marke (Color-Picker Input).
+
+
+
+•
+CTA: Button "Marke speichern".
+
+C. Silicon Sampling (Test-Tool)
+
+•
+Eingabefeld: Idee zum Testen (z.B. "Neue Ad-Headline: 'Verdopple deinen Umsatz in 7 Tagen'").
+
+•
+CTA: Button "Feedback anfordern".
+
+•
+Ergebnis: Zeigt nach Simulation eine Card mit: Potenzial: Hoch, Zielgruppe: 85% Ansprechend, Empfehlung: Sofort starten.
+
+
+
+
+5. ZUSAMMENFASSUNG DER ANWEISUNG
+
+Der Replit AI Agent muss den gesamten Code für die oben beschriebene Next.js/React-Anwendung mit Tailwind CSS und einem simulierten Backend erstellen. Der Fokus liegt auf der exakten Nachbildung der UI-Elemente, Farben, Typografie und des Layouts der öffentlichen und internen Seiten von wolli.ai. Beginne mit der Strukturierung des Projekts und implementiere dann die Design-System-Komponenten, bevor du die Seiten erstellst.
+
+Implementiere zuerst die Landingpage (/) und die Login-Seite (/login), um das Design zu fixieren, und dann das geschützte Dashboard (/app/dashboard) mit den simulierten Tools.
+

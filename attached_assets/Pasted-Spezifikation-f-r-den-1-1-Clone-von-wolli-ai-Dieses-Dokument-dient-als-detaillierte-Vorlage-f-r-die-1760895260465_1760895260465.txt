@@ -1,0 +1,157 @@
+Spezifikation für den 1:1 Clone von wolli.ai
+
+Dieses Dokument dient als detaillierte Vorlage für die Erstellung eines 1:1 Klons der KI-Marketingplattform wolli.ai mithilfe des Replit AI Agenten. Ziel ist es, die Benutzeroberfläche (UI), das Design und die Kernfunktionen so exakt wie möglich nachzubilden.
+
+1. Design- und Stilvorgaben (Optik)
+
+Der visuelle Stil von wolli.ai ist modern, minimalistisch und verwendet eine klare, markenorientierte Farbpalette.
+
+1.1 Farbpalette
+
+Die folgenden Farben müssen exakt für die Nachbildung der Benutzeroberfläche verwendet werden:
+
+Element
+Farbe (Hex-Code, geschätzt)
+Beschreibung
+Primäre Akzentfarbe (CTA-Hintergrund)
+#000033
+Dunkelblau/Schwarz für primäre Buttons (z.B. "Jetzt bestellen", "Login").
+Sekundäre Akzentfarbe (App-Buttons)
+#00CC99
+Helles Türkis/Grün für interaktive Elemente und App-Buttons.
+Hintergrundfarbe (Hero-Sektion)
+#E0FFE0
+Sehr helles Mintgrün/Limegrün für die Hero-Sektion der Landingpage.
+Hintergrundfarbe (Quick-Start)
+#E6E0FF
+Sehr helles Lavendel/Violett für die Hero-Sektion der Quick-Start-Seite.
+Textfarbe (Primär)
+#000000
+Reines Schwarz für Überschriften und Haupttext.
+Textfarbe (Sekundär)
+#333333
+Dunkelgrau für Fließtext und Beschriftungen.
+
+
+1.2 Typografie
+
+Es soll eine moderne, serifenlose Schriftart verwendet werden, die der Originalseite sehr ähnlich ist (z.B. Inter, Poppins oder eine gut lesbare Alternative wie 'Montserrat' oder 'Inter' von Google Fonts).
+
+Element
+Schriftart
+Gewichtung
+Größe (Geschätzt)
+Hauptüberschrift (H1)
+Sans-Serif (z.B. Inter)
+Bold (700-800)
+48px - 64px
+Untertitel/Hero-Text
+Sans-Serif (z.B. Inter)
+Regular (400)
+18px - 24px
+Navigation/Buttons
+Sans-Serif (z.B. Inter)
+Medium (500)
+16px
+
+
+1.3 Layout und Komponenten
+
+•
+Header: Ein fester Header mit dem wolli.ai-Logo (schwarz, linksbündig), einer Hauptnavigation (Features, Pricing, Über uns) und zwei prominenten Call-to-Action-Buttons: "Login" (schwarzer Text, weißer Hintergrund) und "jetzt bestellen" (weißer Text, #000033 Hintergrund).
+
+•
+Formular-Design: Die Login- und Registrierungsformulare sind zentriert, auf einem weißen Hintergrund und verwenden klare, farbige Rahmen um die Eingabefelder (z.B. Rot für Benutzernamen, Orange für E-Mail, Violett für Passwort) bei Fokus oder Validierung.
+
+2. Struktur und Funktionen (Code-Basis)
+
+Der Clone muss eine Full-Stack-Anwendung simulieren, die aus einer statischen Marketingseite und einer geschützten Web-App besteht.
+
+2.1 Technischer Stack (Vorschlag für Replit)
+
+Der Replit Agent soll einen modernen Full-Stack-Stack verwenden, der die Nachbildung der UI und der geschützten App-Bereiche ermöglicht.
+
+•
+Frontend: React oder Next.js (für Komponenten-basierte UI und Routing)
+
+•
+Styling: Tailwind CSS (für schnelles, Utility-basiertes Styling, um das minimalistische Design exakt zu treffen)
+
+•
+Backend/API-Simulation: Node.js (Express) oder Python (Flask/FastAPI) für das Handling von Login/Registrierung und die Simulation der KI-Funktionen.
+
+•
+Datenbank-Simulation: Eine einfache JSON-Datei oder eine SQLite-Datenbank (zur Speicherung von Benutzerdaten und simulierten KI-Ergebnissen).
+
+2.2 Nachzubildende Seiten (Routing)
+
+Die Anwendung muss mindestens die folgenden Routen und Seitenlayouts enthalten:
+
+Route
+Seite
+Beschreibung der Inhalte
+/
+Landingpage
+Hero-Sektion, Feature-Listen, Agentur-Fokus, Testimonial-Sektion.
+/login
+Login-Seite
+Formular für E-Mail/Passwort und Link zur Registrierung.
+/register
+Registrierungs-Seite
+Formular für Benutzername, E-Mail, Passwort und Akzeptanz der Nutzungsbedingungen.
+/app/dashboard
+App-Dashboard
+Die geschützte Hauptansicht der App. (Siehe Abschnitt 3)
+/features
+Features-Seite
+Detaillierte Beschreibung aller KI-Tools.
+/pricing
+Pricing-Seite
+Übersicht der Preispläne.
+/quick-start
+Quick-Start-Guide
+Auflistung der Hauptfunktionen und Workflows (z.B. Social Media Hero, Marken anlegen).
+
+
+3. Kernfunktionen der Web-App (Dashboard-Simulation)
+
+Der wichtigste Teil des Klons ist die Simulation des App-Dashboards, das nach dem Login erreichbar ist.
+
+3.1 Dashboard-Layout
+
+Das Dashboard muss ein drei-spaltiges Layout aufweisen, wie in der App-Vorschau angedeutet:
+
+1.
+Linke Spalte (Navigation/Sidebar): Vertikale Navigation mit Icons für die Hauptbereiche (z.B. Dashboard, Kampagnen, Tools, Einstellungen).
+
+2.
+Mittlere Spalte (Tool-Auswahl): Ein Raster oder eine Liste von "KI-Helden" oder "Tools", gruppiert nach Kategorien (z.B. Kampagnen, Performance Advertising, E-Mail, Content, Social Media, Whatsapp).
+
+3.
+Rechte Spalte (Arbeitsbereich/Ergebnis): Der Hauptarbeitsbereich, in dem die KI-Generierung stattfindet.
+
+3.2 Simulation der KI-Tools
+
+Es müssen Platzhalter-Komponenten für die wichtigsten KI-Tools erstellt werden, die den Workflow simulieren:
+
+KI-Tool (Simuliert)
+Workflow-Simulation
+Social Media Hero
+Eingabefeld für Thema, Auswahl der Plattform (Instagram, Facebook), Button "Content generieren". Ausgabe: Ein simulierter Post-Text und ein Platzhalter-Bild.
+Marken & Produkte anlegen
+Formular zur Eingabe von Markenname, Logo-Upload (Platzhalter), Farbschema (Farbauswahl-Input).
+Blog Artikel Generator
+Eingabefeld für Keyword/Thema, Auswahl der Länge. Ausgabe: Ein simulierter, strukturierter Blog-Artikel (Markdown-Text).
+Silicon Sampling
+Eingabefeld für eine Idee (z.B. "Neue Ad-Headline"), Button "Feedback anfordern". Ausgabe: Ein simuliertes Feedback-Ergebnis (z.B. "Potenzial: Hoch, Zielgruppe: Ansprechend").
+
+
+4. Anweisung an den Replit Agenten
+
+Der finale Prompt muss den Replit Agenten anweisen, den Code basierend auf diesen Spezifikationen zu erstellen.
+
+
+
+
+(Diese Spezifikation dient als Grundlage für den finalen Prompt, der in Phase 3 erstellt wird.)
+

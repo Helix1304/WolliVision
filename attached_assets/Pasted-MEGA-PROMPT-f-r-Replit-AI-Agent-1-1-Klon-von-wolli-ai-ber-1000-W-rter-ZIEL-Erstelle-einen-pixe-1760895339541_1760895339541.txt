@@ -1,0 +1,330 @@
+MEGA PROMPT für Replit AI Agent: 1:1 Klon von wolli.ai (Über 1000 Wörter)
+
+ZIEL: Erstelle einen pixelgenauen, funktional simulierten 1:1 Klon der KI-Marketingplattform wolli.ai. Das Projekt muss sowohl die öffentliche Marketing-Landingpage als auch die geschützte interne App-Oberfläche (Dashboard) exakt nachbilden. Jedes Detail in Design, Layout und simulierter Funktionalität muss auf das Tausendstel genau mit dem Original übereinstimmen. Die Einhaltung der 1000-Wort-Grenze und die maximale Detailtiefe sind zwingend erforderlich.
+
+
+
+
+1. TECHNISCHE SPEZIFIKATIONEN UND PROJEKTSTRUKTUR
+
+Der Code muss auf einem modernen, komponentenbasierten Stack aufgebaut sein, um die Skalierbarkeit und Modularität des Originals zu simulieren. Der Agent soll eine klare Ordnerstruktur anlegen.
+
+•
+Frontend Framework: Next.js 14 (App Router) oder React (mit React Router). Dies ist notwendig für das effiziente Handling der öffentlichen (/) und geschützten (/app/*) Routen.
+
+•
+Styling: Tailwind CSS v3+ muss als primäres Styling-Framework verwendet werden. Alle Styling-Details (Farben, Abstände, Schatten) müssen durch exakte Tailwind-Klassen abgebildet werden.
+
+•
+Backend-Simulation: Ein einfacher Node.js (Express) oder Python (Flask/FastAPI) Server, der die folgenden API-Endpunkte simuliert:
+
+•
+POST /api/login: Akzeptiert email und password. Gibt bei Erfolg ein simuliertes JWT-Token zurück.
+
+•
+POST /api/register: Simuliert die Benutzerregistrierung.
+
+•
+POST /api/tools/generate: Simuliert die KI-Generierung (gibt statischen Text zurück).
+
+
+
+•
+Datenhaltung: Eine einfache JSON-Datei (users.json) im Backend zur Speicherung von simulierten Benutzerdaten (username, email, password_hash).
+
+2. DESIGN- UND STILVORGABEN (OPTIK)
+
+Die Einhaltung der folgenden Design-Parameter ist obligatorisch für einen 1:1 Klon.
+
+2.1 Farbpalette (Exakte Hex-Codes)
+
+Die Farben müssen als Tailwind Custom Colors im tailwind.config.js definiert werden, um die Konsistenz zu gewährleisten.
+
+Element
+Tailwind Name
+Hex-Code (Exakt)
+Verwendung
+Primary Accent Color
+wolli-dark
+#000033
+Haupt-CTA-Hintergrund, Primär-Button, Header-Text.
+Secondary Accent Color
+wolli-green
+#00CC99
+Interaktive App-Buttons, Fokus-Ringe, Erfolgsmeldungen.
+Hero Background
+wolli-mint
+#E0FFE0
+Hintergrund der Landingpage Hero-Sektion.
+Quick-Start Background
+wolli-lavender
+#E6E0FF
+Hintergrund der Quick-Start Hero-Sektion.
+Text Color
+wolli-text
+#000000
+Hauptüberschriften und Fließtext.
+Subtle Text
+wolli-subtle
+#333333
+Sekundärer Text, Footer-Links.
+
+
+2.2 Typografie und Schriftarten
+
+Verwende die Schriftart 'Inter' von Google Fonts. Sie muss im gesamten Projekt als primäre Schriftart eingebunden werden.
+
+•
+Schriftfamilie: 'Inter', sans-serif.
+
+•
+H1 (Landingpage): text-6xl, font-extrabold (font-weight: 800).
+
+•
+H2 (Sektionstitel): text-4xl, font-bold (font-weight: 700).
+
+•
+Hero-Text: text-xl, font-normal (font-weight: 400), leading-relaxed.
+
+2.3 Komponenten-Styling im Detail
+
+Header-Komponente (/components/Header.jsx)
+
+•
+Logo: Ein SVG-Platzhalter mit dem Text "wolli.ai" in wolli-dark Farbe.
+
+•
+Navigation: Links für "Features", "Pricing", "Über uns".
+
+•
+Buttons:
+
+•
+Login: text-wolli-dark, border border-wolli-dark, px-4 py-2, rounded-lg.
+
+•
+Jetzt bestellen: bg-wolli-dark, text-white, px-4 py-2, rounded-lg, leichter shadow-lg.
+
+
+
+Formulare (/components/AuthForm.jsx)
+
+•
+Zentrierung: Formular muss im Viewport zentriert sein (max-w-md, mx-auto).
+
+•
+Input-Felder: p-3, rounded-lg, border border-gray-300.
+
+•
+Fokus-Effekte (Zwingend): Bei focus muss der ring-2 oder border-2 Effekt mit den spezifischen Farben simuliert werden:
+
+•
+E-Mail/Benutzername: focus:ring-yellow-400.
+
+•
+Passwort: focus:ring-purple-500.
+
+
+
+
+
+
+3. STRUKTUR UND ROUTING DER ÖFFENTLICHEN SEITEN
+
+3.1 Landingpage (/)
+
+•
+Hero-Sektion:
+
+•
+Hintergrund: Die linke Hälfte des Bildschirms muss den wolli-mint Hintergrund haben.
+
+•
+Linke Seite (Text):
+
+•
+H1: "Dein Mitarbeiter, der nie schläft und alles regelt"
+
+•
+Untertitel: "Mit Wolli erstellst und skalierst du personalisierten Content für Social Media, Performance-Marketing, Blogs, Newsletter & Webseiten, während dein Marketing wächst."
+
+•
+CTA-Button: "Jetzt bestellen" (bg-wolli-dark).
+
+•
+Zusätzliche Icons: Zwei kleine, graue Icons (z.B. SVG-Häkchen) mit den Texten "Jederzeit kündbar" und "24/7 einsatzbereit".
+
+
+
+•
+Rechte Seite (Visuell): Ein großer Platzhalter für das Tablet-Mockup, das die interne App-Oberfläche zeigt.
+
+
+
+•
+Feature-Sektion: Eine Sektion mit 6-8 Kacheln, die Kern-Features beschreiben (z.B. "Echtzeit-Optimierung", "Testen statt riskieren", "Mehrsprachige Ergebnisse"). Jede Kachel muss ein Icon-Platzhalter, einen fetten Titel und einen kurzen Beschreibungstext enthalten.
+
+3.2 Quick-Start Guide (/quick-start)
+
+•
+Hero-Sektion: Hintergrund wolli-lavender. Große, zentrale Überschrift "Quick-Start Guide".
+
+•
+Inhaltssektion: Eine vertikale Timeline-ähnliche Struktur. Jeder Abschnitt (z.B. "Marken & Produkte anlegen", "Social Media Hero") muss ein klickbarer Link sein.
+
+
+
+
+4. SIMULATION DER INTERNEN APP-UI (DAS HERZSTÜCK)
+
+Das Dashboard (/app/dashboard) muss die Komplexität und das Design einer professionellen KI-Plattform simulieren.
+
+4.1 Dashboard-Layout (3-Spalten-Struktur)
+
+Das Layout muss ein Full-Height Layout sein, das den gesamten Viewport ausfüllt.
+
+1.
+Sidebar (Links):
+
+•
+Breite: w-16 (64px).
+
+•
+Hintergrund: bg-white, border-r border-gray-200.
+
+•
+Inhalt: Vertikale Liste von Icons (z.B. Home, Tools, Settings). Bei Hover muss ein Tooltip den Namen des Bereichs anzeigen.
+
+
+
+2.
+Tool-Auswahl (Mitte):
+
+•
+Breite: w-80 (320px) oder flexibel.
+
+•
+Hintergrund: bg-gray-50.
+
+•
+Inhalt:
+
+•
+Kategorien-Tabs: Horizontale, scrollbare Tabs oben (z.B. Kampagnen, Social Media). Der aktive Tab muss mit einem wolli-green Unterstrich hervorgehoben werden.
+
+•
+Tool-Kacheln: Ein Raster (grid-cols-1 oder grid-cols-2 auf größeren Bildschirmen) von Kacheln. Kachel-Design: bg-white, p-4, rounded-xl, shadow-sm, hover:shadow-md.
+
+
+
+
+
+3.
+Arbeitsbereich (Rechts):
+
+•
+Breite: flex-1 (den restlichen Platz einnehmen).
+
+•
+Hintergrund: bg-white.
+
+•
+Inhalt: Der dynamische Bereich, in dem das ausgewählte Tool geladen wird.
+
+
+
+4.2 Simulation der KI-Tools (Erweiterte Platzhalter-Funktionalität)
+
+Füge die folgenden Tools hinzu, um die Funktionalität zu erweitern.
+
+A. Social Media Hero (Erweiterte Simulation)
+
+•
+Eingabefelder: Wie bereits beschrieben.
+
+•
+Ergebnisbereich (Zwingend): Der Ergebnisbereich muss in zwei Spalten geteilt sein:
+
+•
+Linke Spalte: Eingabeverlauf (Eine Timeline mit Versionen, z.B. "Version 1", "Version 2").
+
+•
+Rechte Spalte: Generierter Content (Der simulierte Text und Bild-Platzhalter).
+
+
+
+•
+Interaktion: Ein Klick auf "Anpassen" muss das generierte Ergebnis in ein bearbeitbares Textfeld laden.
+
+B. Blog Artikel Generator (Neues Tool)
+
+•
+Eingabefelder:
+
+•
+Thema/Keyword (Text-Input).
+
+•
+Länge (Slider: Kurz, Mittel, Lang).
+
+•
+Ziel-SEO-Keywords (Tag-Input-Simulation: Mehrere Keywords können eingegeben werden).
+
+
+
+•
+CTA: Button "Artikel generieren" (bg-wolli-green).
+
+•
+Ergebnis: Ein simulierter, strukturierter Blog-Artikel in einem Markdown-Renderer-ähnlichen Container. Der Artikel muss mindestens 3 Abschnitte und 2 H2-Überschriften enthalten.
+
+C. HTML E-Mail Generator (Neues Tool)
+
+•
+Eingabefelder:
+
+•
+E-Mail-Typ (Dropdown: Newsletter, Produkt-Launch, Reaktivierung).
+
+•
+Produkt-URL (Text-Input).
+
+
+
+•
+CTA: Button "E-Mail-Code generieren".
+
+•
+Ergebnis: Ein Code-Block-Platzhalter, der simulierten HTML-Code für die E-Mail anzeigt, mit einem Button "In Zwischenablage kopieren" (simuliert).
+
+D. Marken & Produkte anlegen (Konfigurations-Tool)
+
+•
+Erweiterung: Nach dem Speichern muss die Marke in einer kleinen, persistenten Card in der Sidebar (unterhalb der Hauptnavigation) angezeigt werden, um die "Marken-Individualität" zu simulieren.
+
+
+
+
+5. ZUSAMMENFASSUNG UND PRÜFUNG
+
+Der Replit AI Agent muss den gesamten Code für die oben beschriebene Next.js/React-Anwendung mit Tailwind CSS und einem simulierten Backend erstellen. Der Fokus liegt auf der exakten Nachbildung der UI-Elemente, Farben, Typografie und des Layouts der öffentlichen und internen Seiten von wolli.ai.
+
+Prüfungs-Checkliste für den Agenten:
+
+1.
+Sind alle Hex-Codes exakt wie in 2.1 definiert?
+
+2.
+Wird die Schriftart Inter verwendet?
+
+3.
+Ist das 3-Spalten-Dashboard-Layout (/app/dashboard) korrekt implementiert?
+
+4.
+Funktionieren die simulierten Login/Register Routen?
+
+5.
+Wird die Hero-Sektion der Landingpage farblich (wolli-mint) und inhaltlich exakt abgebildet?
+
+Implementiere zuerst die Landingpage (/) und die Login-Seite (/login), um das Design-System zu fixieren, und dann das geschützte Dashboard (/app/dashboard) mit den simulierten Tools. Stelle sicher, dass der Code sauber, modular und gut kommentiert ist. Die visuelle Ähnlichkeit muss 100% betragen.
+
